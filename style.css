@@ -1,0 +1,47 @@
+:root {
+    --neon-pink: #ff007f;
+    --neon-cyan: #00f3ff;
+    --neon-green: #00ff66;
+    --bg-dark: #0b0c10;
+    --text-light: #c5c6c7;
+}
+
+body { background-color: var(--bg-dark); color: var(--text-light); font-family: 'Courier New', Courier, monospace; margin: 0; padding: 20px; display: flex; justify-content: center; }
+#app { width: 100%; max-width: 900px; position: relative; }
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.header-box { position: relative; padding: 50px 20px; border: 2px solid var(--neon-cyan); background: rgba(0, 243, 255, 0.05); text-align: center; margin-bottom: 20px; overflow: hidden; box-shadow: 0 0 20px rgba(0, 243, 255, 0.2); }
+.scanner-line { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink); animation: scan 3s linear infinite; z-index: 5; pointer-events: none; }
+@keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
+
+.txt-title { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); font-size: 3em; margin: 0; position: relative; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-dark); }
+.glitch::before { left: 2px; text-shadow: -2px 0 var(--neon-pink); clip: rect(44px, 450px, 56px, 0); animation: glitch-anim 5s infinite linear alternate-reverse; }
+@keyframes glitch-anim { 0% { clip-path: inset(10% 0 30% 0); } 100% { clip-path: inset(70% 0 90% 0); } }
+
+.lang-switcher { text-align: right; margin-bottom: 20px; }
+.lang-btn { background: transparent; border: 1px solid var(--text-light); color: var(--text-light); padding: 5px 15px; cursor: pointer; transition: 0.3s; }
+.lang-btn.active { background: var(--neon-cyan); color: #000; border-color: var(--neon-cyan); }
+
+.primary-btn { background: transparent; border: 2px solid var(--neon-cyan); color: var(--neon-cyan); padding: 15px 40px; font-size: 20px; cursor: pointer; font-family: inherit; font-weight: bold; box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); transition: 0.3s; }
+.primary-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 25px var(--neon-cyan); }
+
+.game-info { display: flex; justify-content: space-between; font-size: 1.5em; color: var(--neon-pink); margin-bottom: 10px; }
+.instruction-banner { text-align: center; background: rgba(255, 255, 255, 0.1); padding: 10px; border-left: 4px solid #fff; margin-bottom: 20px; }
+
+.lab-workspace { display: flex; gap: 20px; flex-wrap: wrap; }
+.img-panel { position: relative; flex: 1; min-width: 300px; border: 3px solid #333; transition: 0.3s; background: #000; overflow: hidden; cursor: pointer; }
+.img-panel img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(30%); pointer-events: none; }
+.img-panel.correct { border: 5px solid var(--neon-green) !important; box-shadow: 0 0 40px var(--neon-green); }
+.img-panel.wrong { border: 5px solid var(--neon-pink) !important; box-shadow: 0 0 40px var(--neon-pink); animation: shake 0.4s; }
+
+.result-card { text-align: center; padding: 40px; border: 1px solid var(--neon-cyan); background: rgba(0, 243, 255, 0.05); }
+.advice-box { background: rgba(255,255,255,0.1); padding: 15px; margin: 25px 0; border-left: 4px solid var(--neon-pink); text-align: left; }
+.chat-wrapper { border: 2px solid #333; padding: 30px; background: rgba(0, 0, 0, 0.8); margin-top: 20px; border-radius: 5px; }
+.chat-bubble p { font-size: 1.2em; line-height: 1.6; color: #fff; margin: 0; }
+
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 50% { transform: translateX(10px); } 75% { transform: translateX(-10px); } }
+.mobile-mode .lab-workspace { flex-direction: column; }
+.mobile-mode .txt-title { font-size: 1.8em; }

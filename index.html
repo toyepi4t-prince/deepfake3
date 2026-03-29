@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Deepfake Detective | Cyberpunk Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="lang-switcher">
+            <button onclick="switchLang('th')" id="btn-th" class="lang-btn active">TH</button>
+            <button onclick="switchLang('en')" id="btn-en" class="lang-btn">EN</button>
+        </div>
+
+        <section id="screen-device" class="screen active">
+            <div class="header-box">
+                <div class="scanner-line"></div>
+                <h1 id="title-device" class="txt-title glitch" data-text="SYSTEM SETUP">SYSTEM SETUP</h1>
+                <p id="subtitle-device" class="txt-subtitle">อุปกรณ์ปฏิบัติการของคุณ</p>
+            </div>
+            <div style="text-align: center; margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <button class="primary-btn" onclick="setDevice('mobile')">📱 <span id="txt-btn-mobile">มือถือ</span></button>
+                <button class="primary-btn" onclick="setDevice('ipad')">💻 <span id="txt-btn-ipad">ไอแพด</span></button>
+            </div>
+        </section>
+
+        <section id="screen-start" class="screen">
+            <div class="header-box">
+                <div class="scanner-line"></div>
+                <h1 id="title-start" class="txt-title glitch" data-text="DEEPFAKE DETECTIVE">DEEPFAKE DETECTIVE</h1>
+                <p id="subtitle-start" class="txt-subtitle">ระบบวิเคราะห์ข้อมูล: ตรวจจับภาพAI</p>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="primary-btn txt-start-btn" onclick="startMission()">เริ่มภารกิจ</button>
+            </div>
+        </section>
+
+        <section id="screen-game" class="screen">
+            <div class="game-info">
+                <div class="stat"><span class="txt-label-time">เวลา</span>: <span id="timer">02:00</span></div>
+                <div class="stat"><span class="txt-label-score">คะแนน</span>: <span id="score-text">0/5</span></div>
+            </div>
+            <div class="instruction-banner">
+                <h3 id="txt-instruction-game1" class="txt-instruction">⚠️ คำสั่งระบบ: ภาพใดคือภาพที่ถูกสร้างโดย AI?</h3>
+            </div>
+            <div class="lab-workspace">
+                <div class="img-panel selectable" id="panel-a" onclick="guessAI('a')">
+                    <div class="badge txt-badge-a">ภาพ A</div>
+                    <img src="" id="img-a">
+                </div>
+                <div class="img-panel selectable" id="panel-b" onclick="guessAI('b')">
+                    <div class="badge txt-badge-b">ภาพ B</div>
+                    <img src="" id="img-b">
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-result" class="screen">
+            <div class="result-card">
+                <h2 id="res-status" class="txt-res-status">ภารกิจสำเร็จ</h2>
+                <h1 id="res-score">100%</h1>
+                <p id="res-msg" class="txt-res-msg">ยอดเยี่ยม! คุณคือสุดยอดนักสืบแห่งโลกดิจิทัล</p>
+                <div class="advice-box">
+                    <p id="txt-tips-label" class="txt-tips"><b>คำแนะนำ:</b> AI มักจะพลาดเรื่องรายละเอียดเล็กๆ เช่น พื้นหลังเบลอแปลกๆ หรือนิ้วมือที่ผิดรูป</p>
+                </div>
+                <div style="text-align: center; margin-top: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <button class="primary-btn" id="btn-to-mission2" onclick="startNextMission('phishing')">📱 ภารกิจที่ 2: ตรวจสอบข้อความ</button>
+                    <button class="primary-btn txt-restart-btn" onclick="restartMission()">เริ่มใหม่ทั้งหมด</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-phishing" class="screen">
+            <div class="header-box" style="padding: 30px 20px;">
+                <div class="scanner-line"></div>
+                <h1 class="txt-title glitch" id="phish-title" data-text="MESSAGE CHECKER">MESSAGE CHECKER</h1>
+                <p id="subtitle-phishing" class="txt-subtitle">ระบบตรวจสอบข้อความหลอกลวง</p>
+            </div>
+            <div class="game-info">
+                <div class="stat"><span class="txt-label-score-phish">คะแนน</span>: <span id="phishing-score-text">0/5</span></div>
+            </div>
+            <div class="instruction-banner">
+                <h3 id="txt-phishing-instruction" class="txt-instruction">⚠️ คำสั่ง: วิเคราะห์ข้อความนี้ว่า "ปลอดภัย" หรือ "หลอกลวง"</h3>
+            </div>
+            <div class="chat-wrapper" id="phishing-box">
+                <div class="chat-bubble">
+                    <h4 id="phish-sender">ธนาคาร...</h4>
+                    <p id="phish-msg">ข้อความ...</p>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+                <button class="primary-btn btn-danger" id="btn-phishing-fake" onclick="guessPhishing(true)">🔴 หลอกลวง</button>
+                <button class="primary-btn btn-safe" id="btn-phishing-safe" onclick="guessPhishing(false)">🟢 ปลอดภัย</button>
+            </div>
+        </section>
+
+        <section id="screen-final-result" class="screen">
+            <div class="result-card final-glow">
+                <h2 id="final-status" class="txt-res-success" style="font-size: 2.5em;">MISSION CLEAR!</h2>
+                <h1 style="font-size: 2em; margin-top: 10px;" id="final-rank">ระดับ: Professional</h1>
+                <p id="final-msg" class="txt-res-msg">คุณมีความรู้เท่าทันสื่อดิจิทัล สามารถจับผิด AI และหลบเลี่ยงกลโกงออนไลน์</p>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="primary-btn txt-restart-btn" onclick="restartMission()">กลับสู่หน้าหลัก / เล่นอีกครั้ง</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
